@@ -1,5 +1,6 @@
 import { auth } from "@/lib/auth";
 import { HeroCarousel } from "@/components/HeroCarousel";
+import { CategoryMenu } from "@/components/CategoryMenu";
 import { BrowseSections } from "@/components/BrowseSections";
 import { getHomeData } from "@/lib/homeData";
 import { FarmerDashboard } from "@/components/dashboard/FarmerDashboard";
@@ -60,6 +61,10 @@ export default async function HomePage() {
   return (
     <div>
       <HeroCarousel slides={HERO_SLIDES} />
+
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <CategoryMenu />
+      </div>
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-8">
         <BrowseSections {...homeData} />

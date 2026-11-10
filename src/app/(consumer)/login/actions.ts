@@ -12,13 +12,20 @@ export async function userLoginAction(
   formData: FormData
 ): Promise<LoginActionState> {
   const callbackUrl = (formData.get("callbackUrl") as string) || "/";
+  const email = formData.get("email");
+  const password = formData.get("password");
 
   try {
-    await signIn("user", {
-      email: formData.get("email"),
-      password: formData.get("password"),
-      redirectTo: callbackUrl,
-    });
+    await signIn("admin", { email, password, redirectTo: "/admin" });
+    return {};
+  } catch (error) {
+    if (!(error instanceof AuthError)) {
+      throw error;
+    }
+  }
+
+  try {
+    await signIn("user", { email, password, redirectTo: callbackUrl });
     return {};
   } catch (error) {
     if (error instanceof AuthError) {

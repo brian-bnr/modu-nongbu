@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { HeaderAuthSlot } from "@/components/HeaderAuthSlot";
-import { SearchIcon } from "@/components/icons/NavIcons";
+import { SearchIcon, UserIcon } from "@/components/icons/NavIcons";
 import { getHeaderBarClass } from "@/lib/seasonalTheme";
 
 const NAV_LINKS = [
@@ -15,9 +15,10 @@ function HeaderAuthFallback() {
   return (
     <Link
       href="/login"
-      className="shrink-0 whitespace-nowrap rounded-md border border-white/25 px-2 py-1 hover:bg-white/10 sm:px-3 sm:py-1.5"
+      aria-label="로그인"
+      className="flex shrink-0 items-center justify-center rounded-full border border-white/25 p-1.5 hover:bg-white/10"
     >
-      로그인
+      <UserIcon className="h-4 w-4 text-white sm:h-5 sm:w-5" />
     </Link>
   );
 }
@@ -58,12 +59,6 @@ export function Header() {
             <Suspense fallback={<HeaderAuthFallback />}>
               <HeaderAuthSlot />
             </Suspense>
-            <Link
-              href="/admin"
-              className="notranslate shrink-0 whitespace-nowrap text-white/40 hover:underline"
-            >
-              운영자
-            </Link>
             <LanguageSwitcher />
           </nav>
         </div>
