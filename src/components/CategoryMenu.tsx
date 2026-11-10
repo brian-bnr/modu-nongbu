@@ -25,9 +25,9 @@ export function CategoryMenu() {
         type="button"
         onClick={() => setIsOpen((v) => !v)}
         aria-expanded={isOpen}
-        className="flex items-center gap-2 text-sm font-bold text-black/80 dark:text-white/80"
+        className="flex items-center gap-2.5 text-lg font-bold text-black/80 dark:text-white/80"
       >
-        {isOpen ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
+        {isOpen ? <CloseIcon className="h-7 w-7" /> : <MenuIcon className="h-7 w-7" />}
         카테고리
       </button>
 
