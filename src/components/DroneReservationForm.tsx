@@ -198,7 +198,7 @@ export function DroneReservationForm() {
         </FieldSection>
       </div>
 
-      <div className="space-y-5 rounded-2xl border border-black/10 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/5 lg:sticky lg:top-6">
+      <div className="space-y-5 rounded-2xl border border-black/10 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/5 lg:sticky lg:top-20">
         {mode === "manual" && (
           <FieldSection
             icon="🌾"

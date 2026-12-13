@@ -27,6 +27,13 @@
   --color-accent-600: #e6a100;
   --color-accent-700: #c28900;
   --color-accent-800: #9c6e00;
+
+  /* 감색 포인트: 가격, 선택된 탭, 배지처럼 눈에 띄어야 하는 곳에만 쓴다. */
+  --color-point-50: #fdf3ee;
+  --color-point-100: #fae2d7;
+  --color-point-600: #c8441b;
+  --color-point-700: #a53512;
+  --color-point-800: #7f290e;
 }
 
 @theme inline {
@@ -51,6 +58,11 @@
   --color-accent-600: var(--color-accent-600);
   --color-accent-700: var(--color-accent-700);
   --color-accent-800: var(--color-accent-800);
+  --color-point-50: var(--color-point-50);
+  --color-point-100: var(--color-point-100);
+  --color-point-600: var(--color-point-600);
+  --color-point-700: var(--color-point-700);
+  --color-point-800: var(--color-point-800);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

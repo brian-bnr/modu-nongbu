@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { getRecentlyViewed, type RecentlyViewedItem } from "@/lib/recentlyViewed";
 import { formatPrice } from "@/lib/format";
+import { SectionHeading } from "@/components/SectionHeading";
 
 export function RecentlyViewedSection() {
   const [items, setItems] = useState<RecentlyViewedItem[] | null>(null);
@@ -16,14 +17,14 @@ export function RecentlyViewedSection() {
   if (!items || items.length === 0) return null;
 
   return (
-    <section className="mt-12">
-      <h2 className="text-xl font-semibold">최근 본 상품</h2>
-      <div className="mt-4 flex gap-3 overflow-x-auto pb-2 -mx-4 px-4 snap-x snap-mandatory sm:mx-0 sm:px-0">
+    <section className="mt-14 sm:mt-24">
+      <SectionHeading title="최근 본 상품" />
+      <div className="mt-5 flex sm:mt-9 gap-3 overflow-x-auto pb-2 -mx-4 px-4 scroll-px-4 snap-x snap-mandatory sm:mx-0 sm:px-0">
         {items.map((item) => (
           <Link
             key={item.id}
             href={item.href}
-            className="relative h-28 w-32 shrink-0 snap-start overflow-hidden rounded-xl bg-brand-50 shadow-sm sm:h-32 sm:w-40"
+            className="relative h-28 w-32 shrink-0 snap-start overflow-hidden bg-[#f5f2ec] sm:h-32 sm:w-40"
           >
             {item.imageUrl ? (
               <img

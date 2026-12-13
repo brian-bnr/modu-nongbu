@@ -6,7 +6,7 @@ import { PostCard } from "@/components/PostCard";
 
 type RankingPost = Post & { author: User; _count: { inquiries: number } };
 
-const RANK_BADGE_COLOR = ["bg-amber-400", "bg-slate-400", "bg-orange-400"];
+const RANK_BADGE_COLOR = ["bg-point-600", "bg-point-600", "bg-point-600"];
 
 export function RankingTabs({
   realtime,
@@ -20,14 +20,14 @@ export function RankingTabs({
 
   return (
     <div>
-      <div className="flex gap-2">
+      <div className="flex sm:justify-center">
         <button
           type="button"
           onClick={() => setTab("realtime")}
-          className={`rounded-full px-4 py-1.5 text-sm font-medium ${
+          className={`w-28 border py-2 text-[15px] font-bold transition-colors ${
             tab === "realtime"
-              ? "bg-brand-700 text-white"
-              : "bg-black/5 text-black/60 hover:bg-black/10"
+              ? "border-point-600 bg-point-600 text-white"
+              : "border-black/15 bg-white text-black/65 hover:bg-point-50"
           }`}
         >
           실시간
@@ -35,10 +35,10 @@ export function RankingTabs({
         <button
           type="button"
           onClick={() => setTab("weekly")}
-          className={`rounded-full px-4 py-1.5 text-sm font-medium ${
+          className={`w-28 border py-2 text-[15px] font-bold transition-colors ${
             tab === "weekly"
-              ? "bg-brand-700 text-white"
-              : "bg-black/5 text-black/60 hover:bg-black/10"
+              ? "border-point-600 bg-point-600 text-white"
+              : "border-black/15 bg-white text-black/65 hover:bg-point-50"
           }`}
         >
           주간
@@ -46,16 +46,16 @@ export function RankingTabs({
       </div>
 
       {posts.length === 0 ? (
-        <p className="mt-6 text-sm text-black/50">
+        <p className="mt-6 text-base text-black/60 sm:text-center">
           최근 7일간 등록된 글이 없어요.
         </p>
       ) : (
-        <div className="mt-4 grid grid-cols-1 gap-0 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+        <div className="mt-2 grid grid-cols-1 sm:mt-7 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
           {posts.map((post, i) => (
             <div key={post.id} className="relative">
               <span
-                className={`absolute left-2 top-2 z-10 flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold text-white ${
-                  RANK_BADGE_COLOR[i] ?? "bg-black/40"
+                className={`absolute left-0 top-3 z-10 sm:top-0 flex h-7 w-7 items-center justify-center text-sm sm:h-10 sm:w-10 sm:text-base font-bold text-white ${
+                  RANK_BADGE_COLOR[i] ?? "bg-neutral-600"
                 }`}
               >
                 {i + 1}

@@ -24,7 +24,7 @@ export default async function MyFavoritesPage() {
           아직 찜한 글이 없어요. 마음에 드는 매물의 하트를 눌러보세요.
         </p>
       ) : (
-        <div className="mt-6 grid grid-cols-1 gap-0 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
           {favorites.map((f) => (
             <PostCard key={f.id} post={f.post} isFavorited />
           ))}

@@ -44,7 +44,7 @@ export default async function SearchPage({
           &quot;{query}&quot;에 대한 검색 결과가 없어요.
         </p>
       ) : (
-        <div className="mt-6 grid grid-cols-1 gap-0 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
           {posts.map((post) => (
             <PostCard key={post.id} post={post} />
           ))}

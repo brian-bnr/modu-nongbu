@@ -1,6 +1,5 @@
 import { auth } from "@/lib/auth";
 import { HeroCarousel } from "@/components/HeroCarousel";
-import { CategoryMenu } from "@/components/CategoryMenu";
 import { BrowseSections } from "@/components/BrowseSections";
 import { getHomeData } from "@/lib/homeData";
 import { FarmerDashboard } from "@/components/dashboard/FarmerDashboard";
@@ -22,7 +21,7 @@ const HERO_SLIDES = [
     ),
     subtitle: "드론 방제부터 위탁영농까지 한 번에 해결하세요",
     href: "/drones/new",
-    gradient: "from-brand-700 to-brand-900",
+    background: "#f3ede2",
   },
   {
     image: "https://images.unsplash.com/photo-1560493676-04071c5f467b?w=1200&q=80",
@@ -30,7 +29,7 @@ const HERO_SLIDES = [
     title: <>모두의농부</>,
     subtitle: "농산물 거래부터 일손 구인까지, 대한민국 농업의 모든 연결이 이어지는 곳입니다",
     href: "/products",
-    gradient: "from-accent-600 to-accent-800",
+    background: "#e6edf0",
   },
 ];
 
@@ -62,11 +61,7 @@ export default async function HomePage() {
     <div>
       <HeroCarousel slides={HERO_SLIDES} />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <CategoryMenu />
-      </div>
-
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-14">
         <BrowseSections {...homeData} />
       </div>
     </div>

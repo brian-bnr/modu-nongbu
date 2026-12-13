@@ -181,7 +181,7 @@ export async function PostListingPage({
       {posts.length === 0 ? (
         <p className="mt-8 text-sm text-black/50">조건에 맞는 글이 없습니다.</p>
       ) : (
-        <div className="mt-6 grid grid-cols-1 gap-0 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
           {posts.map((post) => (
             <PostCard key={post.id} post={post} isFavorited={favoritedIds.has(post.id)} />
           ))}
