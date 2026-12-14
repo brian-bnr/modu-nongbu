@@ -145,7 +145,7 @@ export function LanguageSwitcher() {
               : "opacity-60 ring-black/15 hover:opacity-100"
           } ${pending === code ? "animate-pulse" : ""}`}
         >
-          <Image src={flag} alt="" fill unoptimized sizes="28px" className="object-cover" />
+          <Image src={flag} alt="" fill unoptimized loading="eager" sizes="28px" className="object-cover" />
         </button>
       ))}
     </div>

@@ -25,9 +25,7 @@ export function Header() {
   return (
     <>
       <header className="bg-white">
-        <div aria-hidden="true" className="hidden h-10 border-b border-black/5 bg-neutral-100 sm:block" />
-
-        <div className="relative mx-auto grid max-w-7xl grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-3 px-4 py-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-8 sm:px-8 sm:py-6 lg:gap-x-16">
+        <div className="relative mx-auto grid max-w-7xl grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-3 px-4 py-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-8 sm:px-8 sm:pb-5 sm:pt-12 lg:gap-x-16">
           <Link
             href="/"
             className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xl font-extrabold tracking-tight text-brand-800 sm:gap-2.5 sm:text-3xl"
@@ -38,13 +36,14 @@ export function Header() {
               width={48}
               height={48}
               quality={100}
+              loading="eager"
               className="h-8 w-8 object-contain sm:h-12 sm:w-12"
             />
             모두의농부
           </Link>
 
-          {/* 모바일에선 로고 옆, PC에선 맨 위 회색 띠 오른쪽에 놓인다. */}
-          <div className="flex min-w-0 items-center justify-end gap-3 text-xs text-black/70 sm:absolute sm:-top-10 sm:right-8 sm:h-10 sm:gap-4 sm:text-[13px]">
+          {/* 모바일에선 로고 옆, PC에선 맨 위 줄 오른쪽에 놓인다. */}
+          <div className="flex min-w-0 items-center justify-end gap-3 text-xs text-black/70 sm:absolute sm:right-8 sm:top-1 sm:h-10 sm:gap-4 sm:text-[13px]">
             <Suspense fallback={<HeaderAuthFallback />}>
               <HeaderAuthSlot />
             </Suspense>
@@ -53,7 +52,7 @@ export function Header() {
 
           <form
             action="/search"
-            className="col-span-2 flex h-11 min-w-0 items-center border-2 border-brand-800 bg-white pl-4 focus-within:ring-4 focus-within:ring-brand-800/15 sm:col-span-1 sm:h-[52px] sm:w-full sm:max-w-xl sm:justify-self-center"
+            className="col-span-2 flex h-11 min-w-0 items-center rounded-full border-2 border-brand-800 bg-white pl-5 focus-within:ring-4 focus-within:ring-brand-800/15 sm:col-span-1 sm:h-[54px] sm:w-full sm:pl-7 sm:max-w-xl sm:justify-self-center"
           >
             <input
               type="text"
@@ -65,7 +64,7 @@ export function Header() {
             <button
               type="submit"
               aria-label="검색"
-              className="flex h-full w-12 shrink-0 items-center justify-center text-brand-800 hover:text-point-700"
+              className="flex h-full w-14 shrink-0 items-center justify-center rounded-full text-brand-800 hover:text-point-700"
             >
               <SearchIcon className="h-6 w-6" />
             </button>
@@ -78,7 +77,7 @@ export function Header() {
                 href={link.href}
                 className="flex shrink-0 flex-col items-center gap-1 text-[15px] font-bold text-black/85 hover:text-point-700"
               >
-                <Image src={link.iconSrc} alt="" width={44} height={44} className="h-11 w-11 rounded-full" />
+                <Image src={link.iconSrc} alt="" width={48} height={48} loading="eager" className="h-12 w-12 rounded-full" />
                 {link.label}
               </Link>
             ))}
@@ -86,7 +85,7 @@ export function Header() {
         </div>
       </header>
 
-      <CategoryMenu barClassName={getHeaderBarClass()} />
+      <CategoryMenu buttonClassName={getHeaderBarClass()} />
     </>
   );
 }

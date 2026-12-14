@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeftIcon, ChevronRightIcon } from "@/components/icons/NavIcons";
+import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from "@/components/icons/NavIcons";
 
 type Slide = {
   image: string;
@@ -16,6 +16,9 @@ type Slide = {
 };
 
 const AUTOPLAY_MS = 6000;
+
+const ARROW_CLASS =
+  "absolute top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-black/5 bg-white text-black/75 shadow-[0_2px_12px_rgba(0,0,0,0.16)] transition-colors hover:text-point-700 sm:flex";
 
 export function HeroCarousel({ slides }: { slides: Slide[] }) {
   const [active, setActive] = useState(0);
@@ -60,87 +63,91 @@ export function HeroCarousel({ slides }: { slides: Slide[] }) {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
+      className="mx-auto max-w-7xl px-4 pt-3 sm:px-8 sm:pt-1"
     >
-      <div
-        ref={trackRef}
-        onScroll={handleScroll}
-        onTouchStart={() => setAutoplay(false)}
-        className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {slides.map((slide, i) => {
-          const Title = i === 0 ? "h1" : "h2";
-          return (
-            <Link
-              key={slide.href}
-              href={slide.href}
-              style={{ backgroundColor: slide.background }}
-              className="relative block w-full shrink-0 snap-start overflow-hidden focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-point-600"
-            >
-              <div className="relative h-56 sm:absolute sm:inset-y-0 sm:right-0 sm:h-auto sm:w-[58%]">
-                <Image
-                  src={slide.image}
-                  alt=""
-                  fill
-                  sizes="(min-width: 640px) 58vw, 100vw"
-                  priority={i === 0}
-                  className="object-cover object-[center_22%]"
-                />
-                <div
-                  aria-hidden="true"
-                  style={{ backgroundImage: `linear-gradient(to right, ${slide.background} 4%, transparent)` }}
-                  className="absolute inset-y-0 -left-px hidden w-2/5 sm:block"
-                />
-              </div>
-              <div className="relative mx-auto flex max-w-7xl flex-col justify-center px-4 py-6 sm:h-[420px] sm:px-8 sm:py-0 lg:h-[480px]">
-                <div className="sm:w-[46%]">
-                  <span className="inline-block bg-point-600 px-3 py-1 text-sm font-bold text-white sm:text-base">
-                    {slide.tag}
-                  </span>
-                  <Title className="mt-3 break-keep text-[28px] font-extrabold leading-tight tracking-tight text-brand-900 sm:mt-5 sm:text-4xl lg:text-[52px]">
-                    {slide.title}
-                  </Title>
-                  <p className="mt-3 break-keep text-base font-medium leading-relaxed text-black/70 sm:mt-5 sm:text-lg lg:text-xl">
-                    {slide.subtitle}
-                  </p>
+      <div className="relative">
+        <div
+          ref={trackRef}
+          onScroll={handleScroll}
+          onTouchStart={() => setAutoplay(false)}
+          className="flex snap-x snap-mandatory overflow-x-auto rounded-t-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {slides.map((slide, i) => {
+            const Title = i === 0 ? "h1" : "h2";
+            return (
+              <Link
+                key={slide.href}
+                href={slide.href}
+                style={{ backgroundColor: slide.background }}
+                className="relative flex w-full shrink-0 snap-start flex-col overflow-hidden focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-point-600 sm:block"
+              >
+                {/* 모바일에선 글 아래에, PC에선 오른쪽에 사진이 놓인다. */}
+                <div className="relative order-2 h-48 sm:absolute sm:inset-y-0 sm:right-0 sm:h-auto sm:w-[60%]">
+                  <Image
+                    src={slide.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1280px) 730px, (min-width: 640px) 60vw, 100vw"
+                    priority={i === 0}
+                    className="object-cover object-[center_22%]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    style={{ backgroundImage: `linear-gradient(to right, ${slide.background} 4%, transparent)` }}
+                    className="absolute inset-y-0 -left-px hidden w-2/5 sm:block"
+                  />
+                  <div
+                    aria-hidden="true"
+                    style={{ backgroundImage: `linear-gradient(to bottom, ${slide.background} 2%, transparent)` }}
+                    className="absolute inset-x-0 -top-px h-1/3 sm:hidden"
+                  />
                 </div>
-              </div>
-            </Link>
-          );
-        })}
+                <div className="relative flex flex-1 flex-col justify-center px-5 py-6 sm:h-[400px] sm:px-16 sm:py-0 lg:h-[460px] lg:px-24">
+                  <div className="sm:w-1/2">
+                    <p className="text-[15px] font-semibold text-point-700 sm:text-xl">{slide.tag}</p>
+                    <Title className="mt-2 break-keep text-[26px] font-bold leading-snug tracking-tight text-black/90 sm:mt-4 sm:text-4xl sm:leading-tight lg:text-[44px]">
+                      {slide.title}
+                    </Title>
+                    <p className="mt-2.5 break-keep text-[15px] font-medium leading-relaxed text-black/70 sm:mt-5 sm:text-lg lg:text-xl">
+                      {slide.subtitle}
+                    </p>
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+
+        <button type="button" aria-label="이전" onClick={() => selectSlide(active - 1)} className={`${ARROW_CLASS} -left-6`}>
+          <ChevronLeftIcon className="h-5 w-5" />
+        </button>
+        <button type="button" aria-label="다음" onClick={() => selectSlide(active + 1)} className={`${ARROW_CLASS} -right-6`}>
+          <ChevronRightIcon className="h-5 w-5" />
+        </button>
       </div>
 
-      <div className="border-b border-black/10">
-        <div className="mx-auto flex h-12 max-w-7xl sm:h-14 sm:px-8">
-          {slides.map((slide, i) => (
-            <button
-              key={slide.href}
-              type="button"
-              onClick={() => selectSlide(i)}
-              aria-current={active === i}
-              className={`min-w-0 flex-1 break-keep border-r border-black/10 px-3 text-[13px] font-bold leading-tight transition-colors sm:text-base ${
-                active === i ? "bg-point-600 text-white" : "bg-white text-black/70 hover:bg-point-50"
-              }`}
-            >
-              {slide.tag}
-            </button>
-          ))}
+      <div className="flex h-14 items-center rounded-b-2xl bg-neutral-100 pl-2 pr-3 sm:h-[60px] sm:pl-4 sm:pr-5">
+        {slides.map((slide, i) => (
           <button
+            key={slide.href}
             type="button"
-            aria-label="이전"
-            onClick={() => selectSlide(active - 1)}
-            className="hidden w-14 shrink-0 items-center justify-center border-r border-black/10 text-black/60 hover:bg-black/5 sm:flex"
+            onClick={() => selectSlide(i)}
+            aria-current={active === i}
+            className={`min-w-0 break-keep px-3 text-left text-[13px] leading-tight transition-colors sm:px-6 sm:text-base ${
+              i > 0 ? "border-l border-black/15" : ""
+            } ${active === i ? "font-bold text-point-700" : "font-medium text-black/75 hover:text-point-700"}`}
           >
-            <ChevronLeftIcon className="h-5 w-5" />
+            {slide.tag}
           </button>
-          <button
-            type="button"
-            aria-label="다음"
-            onClick={() => selectSlide(active + 1)}
-            className="hidden w-14 shrink-0 items-center justify-center border-r border-black/10 text-black/60 hover:bg-black/5 sm:flex"
-          >
-            <ChevronRightIcon className="h-5 w-5" />
-          </button>
-        </div>
+        ))}
+        <button
+          type="button"
+          aria-label={autoplay ? "자동 넘김 멈추기" : "자동 넘김 시작"}
+          onClick={() => setAutoplay((v) => !v)}
+          className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-neutral-700 text-white hover:bg-neutral-900"
+        >
+          {autoplay ? <PauseIcon className="h-4 w-4" /> : <PlayIcon className="h-4 w-4" />}
+        </button>
       </div>
     </section>
   );

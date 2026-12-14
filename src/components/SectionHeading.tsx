@@ -1,26 +1,36 @@
-/** 홈 섹션 제목. PC에선 가운데 정렬하고 바로가기 링크는 오른쪽 끝에 둔다. */
+import Link from "next/link";
+import { ChevronRightIcon } from "@/components/icons/NavIcons";
+
+/** 홈 섹션 제목. 왼쪽에 큰 제목과 짧은 설명을 나란히, 오른쪽 끝에 바로가기 버튼을 둔다. */
 export function SectionHeading({
   title,
   description,
-  action,
+  links = [],
 }: {
   title: string;
   description?: string;
-  action?: React.ReactNode;
+  links?: { href: string; label: string }[];
 }) {
   return (
-    <div className="relative flex items-end justify-between gap-4 sm:block sm:text-center">
-      <div>
-        <h2 className="text-2xl font-extrabold tracking-tight text-black/90 sm:text-[32px] sm:leading-tight">
-          {title}
-        </h2>
+    <div className="flex items-center justify-between gap-3">
+      <div className="min-w-0 sm:flex sm:flex-wrap sm:items-baseline sm:gap-x-5">
+        <h2 className="text-[22px] font-bold tracking-tight text-black/90 sm:text-4xl">{title}</h2>
         {description && (
-          <p className="mt-1 break-keep text-[15px] text-black/60 sm:mt-2 sm:text-base">{description}</p>
+          <p className="mt-1 break-keep text-sm text-black/65 sm:mt-0 sm:text-xl">{description}</p>
         )}
       </div>
-      {action && (
-        <div className="flex shrink-0 gap-4 text-[15px] font-medium text-point-700 sm:absolute sm:bottom-1 sm:right-0">
-          {action}
+      {links.length > 0 && (
+        <div className="flex shrink-0 gap-2">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="flex h-9 items-center gap-1 rounded-lg border border-black/20 bg-white pl-3 pr-2 text-[13px] font-medium text-black/80 transition-colors hover:border-point-600 hover:text-point-700 sm:h-11 sm:gap-2 sm:pl-4 sm:pr-3 sm:text-base"
+            >
+              {link.label}
+              <ChevronRightIcon className="h-4 w-4" />
+            </Link>
+          ))}
         </div>
       )}
     </div>

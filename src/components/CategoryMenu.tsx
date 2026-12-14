@@ -8,7 +8,7 @@ import { CATEGORY_MENU_GROUPS } from "@/lib/categoryMenu";
 const ALL = "all";
 
 /** 스크롤해도 상단에 붙어 있는 카테고리 바. 전체 메뉴 또는 선택한 분류의 메뉴를 아래로 펼친다. */
-export function CategoryMenu({ barClassName }: { barClassName: string }) {
+export function CategoryMenu({ buttonClassName }: { buttonClassName: string }) {
   const [openKey, setOpenKey] = useState<string | null>(null);
   const containerRef = useRef<HTMLElement>(null);
 
@@ -34,26 +34,26 @@ export function CategoryMenu({ barClassName }: { barClassName: string }) {
   const openGroup = CATEGORY_MENU_GROUPS.find((group) => group.title === openKey);
 
   return (
-    <nav ref={containerRef} aria-label="카테고리" className={`sticky top-0 z-40 ${barClassName}`}>
-      <div className="mx-auto flex h-12 max-w-7xl items-stretch text-[15px] font-bold text-white sm:h-[52px] sm:px-8 sm:text-base">
+    <nav ref={containerRef} aria-label="카테고리" className="sticky top-0 z-40 border-t border-black/5 bg-white sm:border-black/10">
+      <div className="mx-auto flex h-[52px] max-w-7xl items-center pl-4 text-[15px] font-semibold text-black/85 sm:h-16 sm:px-8 sm:text-[17px]">
         <button
           type="button"
           onClick={() => toggle(ALL)}
           aria-expanded={isAllOpen}
-          className="flex shrink-0 items-center gap-2 border-r border-white/15 px-4 hover:bg-white/10 sm:border-l sm:px-6"
+          className={`flex h-9 shrink-0 items-center gap-1.5 rounded-full pl-3 pr-4 font-bold text-white hover:opacity-90 sm:h-11 sm:gap-2 sm:pl-4 sm:pr-5 ${buttonClassName}`}
         >
-          {isAllOpen ? <CloseIcon className="h-6 w-6" /> : <MenuIcon className="h-6 w-6" />}
+          {isAllOpen ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
           카테고리
         </button>
-        <div className="flex min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] sm:pl-2 [&::-webkit-scrollbar]:hidden">
+        <div className="flex min-w-0 flex-1 overflow-x-auto pl-1 [scrollbar-width:none] sm:pl-4 [&::-webkit-scrollbar]:hidden">
           {CATEGORY_MENU_GROUPS.map((group) => (
             <button
               key={group.title}
               type="button"
               onClick={() => toggle(group.title)}
               aria-expanded={openKey === group.title}
-              className={`shrink-0 whitespace-nowrap px-3.5 hover:bg-white/10 lg:px-6 ${
-                openKey === group.title ? "bg-white/15" : ""
+              className={`shrink-0 whitespace-nowrap px-3 py-2 hover:text-point-700 lg:px-5 ${
+                openKey === group.title ? "text-point-700" : ""
               }`}
             >
               {group.title}
@@ -63,7 +63,7 @@ export function CategoryMenu({ barClassName }: { barClassName: string }) {
       </div>
 
       {openKey && (
-        <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-8rem)] overflow-y-auto border-b border-black/10 bg-white shadow-lg">
+        <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-b-2xl border-t border-black/10 bg-white shadow-xl">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             {isAllOpen && (
               <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-7 sm:grid-cols-3 lg:grid-cols-6">

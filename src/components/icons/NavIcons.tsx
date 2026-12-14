@@ -160,6 +160,23 @@ export function ChevronRightIcon({ className }: IconProps) {
   );
 }
 
+export function PauseIcon({ className }: IconProps) {
+  return (
+    <svg {...base} strokeWidth={2.4} className={className} aria-hidden="true">
+      <path d="M9 7v10" />
+      <path d="M15 7v10" />
+    </svg>
+  );
+}
+
+export function PlayIcon({ className }: IconProps) {
+  return (
+    <svg {...base} fill="currentColor" className={className} aria-hidden="true">
+      <path d="M9 7.5v9l7-4.5z" />
+    </svg>
+  );
+}
+
 export function MenuIcon({ className }: IconProps) {
   return (
     <svg {...base} className={className} aria-hidden="true">

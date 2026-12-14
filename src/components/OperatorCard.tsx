@@ -20,17 +20,17 @@ export function OperatorCard({ operator }: { operator: OperatorCardData }) {
   return (
     <Link
       href={`/drones/operators/${operator.id}`}
-      className="block w-full min-w-[9.5rem] shrink-0 border border-black/10 bg-white p-5 transition-colors hover:border-point-600"
+      className="block w-full min-w-[9.5rem] shrink-0 rounded-2xl border border-black/10 bg-white p-5 sm:p-6 transition-colors hover:border-point-600"
     >
       <div className="flex items-center gap-3">
         {operator.photoUrl ? (
           operator.photoUrl.startsWith("/") ? (
-            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full">
+            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full">
               <Image
                 src={operator.photoUrl}
                 alt=""
                 fill
-                sizes="48px"
+                sizes="56px"
                 style={{ objectPosition: operator.photoPosition ?? "center" }}
                 className="object-cover"
               />
@@ -40,16 +40,16 @@ export function OperatorCard({ operator }: { operator: OperatorCardData }) {
               src={operator.photoUrl}
               alt=""
               style={{ objectPosition: operator.photoPosition ?? "center" }}
-              className="h-12 w-12 shrink-0 rounded-full object-cover"
+              className="h-14 w-14 shrink-0 rounded-full object-cover"
             />
           )
         ) : (
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#f5f2ec] text-2xl">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#f5f2ec] text-2xl">
             🧑‍✈️
           </div>
         )}
         <div className="min-w-0 flex-1">
-          <p className="truncate text-base font-bold">{operator.name}</p>
+          <p className="truncate text-lg font-bold">{operator.name}</p>
           <p className="truncate text-[13px] text-black/60">{operator.region ?? "지역 미등록"}</p>
         </div>
       </div>

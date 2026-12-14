@@ -27,11 +27,11 @@ export default async function SearchPage({
           name="q"
           defaultValue={query}
           placeholder="농산물, 일자리 제목으로 검색"
-          className="w-full min-w-0 max-w-md flex-1 rounded-md border border-black/10 px-3 py-2 text-sm"
+          className="w-full min-w-0 max-w-md flex-1 rounded-full border border-black/20 px-5 py-2.5 text-[15px]"
         />
         <button
           type="submit"
-          className="shrink-0 whitespace-nowrap rounded-md bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800"
+          className="shrink-0 whitespace-nowrap rounded-full bg-brand-800 px-5 py-2.5 text-[15px] font-bold text-white hover:bg-brand-900"
         >
           검색
         </button>
@@ -44,7 +44,7 @@ export default async function SearchPage({
           &quot;{query}&quot;에 대한 검색 결과가 없어요.
         </p>
       ) : (
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-9 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-4">
           {posts.map((post) => (
             <PostCard key={post.id} post={post} />
           ))}

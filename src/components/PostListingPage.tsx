@@ -81,34 +81,34 @@ export async function PostListingPage({
   }
 
   const chipClass = (active: boolean) =>
-    `shrink-0 rounded-full px-3 py-1.5 text-sm font-medium ${
-      active ? "bg-brand-700 text-white" : "bg-black/5 text-black/60 hover:bg-black/10"
+    `shrink-0 rounded-full border bg-white px-3.5 py-1.5 text-sm ${
+      active ? "border-brand-800 font-bold text-brand-800" : "border-black/15 text-black/65 hover:border-brand-800"
     }`;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-8">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">{heading}</h1>
-          <p className="mt-1 text-sm text-black/50">{description}</p>
+          <h1 className="text-[26px] font-bold tracking-tight sm:text-4xl">{heading}</h1>
+          <p className="mt-1.5 break-keep text-sm text-black/60 sm:text-lg">{description}</p>
         </div>
         <Link
           href={newHref}
-          className="shrink-0 rounded-md bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800"
+          className="shrink-0 rounded-full bg-brand-800 px-5 py-2.5 text-[15px] font-bold text-white hover:bg-brand-900"
         >
           + 글쓰기
         </Link>
       </div>
 
-      <div className="mt-4 flex gap-2">
+      <div className="mt-6 flex gap-2 sm:gap-3">
         {tabs.map((tab) => (
           <Link
             key={tab.type}
             href={`${basePath}?type=${tab.type}`}
-            className={`rounded-full px-4 py-1.5 text-sm font-medium ${
+            className={`flex h-11 flex-1 items-center justify-center rounded-full border text-[15px] transition-colors sm:h-12 sm:text-lg ${
               tab.type === activeType
-                ? "bg-brand-700 text-white"
-                : "bg-black/5 text-black/60 hover:bg-black/10"
+                ? "border-point-600 bg-point-600 font-bold text-white"
+                : "border-black/15 bg-white text-black/70 hover:border-point-600 hover:text-point-700"
             }`}
           >
             {tab.label}
@@ -154,13 +154,13 @@ export async function PostListingPage({
           name="q"
           defaultValue={q}
           placeholder="제목 검색"
-          className="w-56 rounded-md border border-black/10 px-3 py-2 text-sm"
+          className="w-56 rounded-full border border-black/20 px-5 py-2.5 text-[15px]"
         />
         {regions.length > 0 && (
           <select
             name="region"
             defaultValue={region ?? ""}
-            className="rounded-md border border-black/10 px-3 py-2 text-sm"
+            className="rounded-full border border-black/20 bg-white px-4 py-2.5 text-[15px]"
           >
             <option value="">전체 지역</option>
             {regions.map((r) => (
@@ -172,7 +172,7 @@ export async function PostListingPage({
         )}
         <button
           type="submit"
-          className="rounded-md bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800"
+          className="rounded-full bg-brand-800 px-5 py-2.5 text-[15px] font-bold text-white hover:bg-brand-900"
         >
           검색
         </button>
@@ -181,7 +181,7 @@ export async function PostListingPage({
       {posts.length === 0 ? (
         <p className="mt-8 text-sm text-black/50">조건에 맞는 글이 없습니다.</p>
       ) : (
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-9 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-4">
           {posts.map((post) => (
             <PostCard key={post.id} post={post} isFavorited={favoritedIds.has(post.id)} />
           ))}

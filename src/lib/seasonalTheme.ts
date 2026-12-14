@@ -1,4 +1,4 @@
-// 카테고리 바 배경색: 평소엔 짙은 숲색, 9/15~11/15(가을 시즌)엔 감색으로 전환. (글자는 항상 흰색)
+// 카테고리 버튼 배경색: 평소엔 짙은 숲색, 9/15~11/15(가을 시즌)엔 감색으로 전환. (글자는 항상 흰색)
 export function getHeaderBarClass(): string {
   const kstNow = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
   const year = kstNow.getFullYear();

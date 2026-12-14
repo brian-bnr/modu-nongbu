@@ -19,7 +19,7 @@ export default async function DroneOperatorsPage() {
         </div>
         <Link
           href="/drones/new"
-          className="shrink-0 rounded-md bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800"
+          className="shrink-0 rounded-full bg-brand-800 px-5 py-2.5 text-[15px] font-bold text-white hover:bg-brand-900"
         >
           방제 신청하기
         </Link>
