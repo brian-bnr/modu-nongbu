@@ -141,7 +141,7 @@ export function LanguageSwitcher() {
           title={unavailable ? "번역 서비스를 불러올 수 없어요" : label}
           className={`relative block h-6 w-6 shrink-0 overflow-hidden rounded-full shadow-sm ring-1 transition disabled:opacity-40 sm:h-6 sm:w-6 ${
             current === code
-              ? "scale-110 ring-2 ring-brand-800"
+              ? "scale-110 ring-2 ring-white sm:ring-brand-800"
               : "opacity-60 ring-black/15 hover:opacity-100"
           } ${pending === code ? "animate-pulse" : ""}`}
         >

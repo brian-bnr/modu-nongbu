@@ -4,17 +4,19 @@ import { Suspense } from "react";
 import { CategoryMenu } from "@/components/CategoryMenu";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { HeaderAuthSlot } from "@/components/HeaderAuthSlot";
-import { SearchIcon, UserIcon } from "@/components/icons/NavIcons";
+import { RegionSelect } from "@/components/RegionSelect";
+import { SearchBox } from "@/components/SearchBox";
+import { UserIcon } from "@/components/icons/NavIcons";
 import { getHeaderBarClass } from "@/lib/seasonalTheme";
 
 const NAV_LINKS = [
-  { href: "/products", label: "농산물", iconSrc: "/icons/category/basket.png" },
-  { href: "/jobs", label: "일자리", iconSrc: "/icons/category/farmer.png" },
+  { href: "/products", label: "농산물" },
+  { href: "/jobs", label: "일자리" },
 ];
 
 function HeaderAuthFallback() {
   return (
-    <Link href="/login" className="flex shrink-0 items-center gap-1 hover:text-point-700">
+    <Link href="/login" className="flex shrink-0 items-center gap-1 hover:underline">
       <UserIcon className="h-4 w-4" />
       로그인
     </Link>
@@ -22,70 +24,65 @@ function HeaderAuthFallback() {
 }
 
 export function Header() {
+  const barClass = getHeaderBarClass();
+
   return (
     <>
-      <header className="bg-white">
-        <div className="relative mx-auto grid max-w-7xl grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-3 px-4 py-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-8 sm:px-8 sm:pb-5 sm:pt-12 lg:gap-x-16">
+      <header className={`relative text-white sm:pt-10 ${barClass}`}>
+        {/* PC에서만 보이는 맨 위 흰 줄. 내용은 아래 컨테이너에서 이 줄 위로 올려 놓는다. */}
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 hidden h-10 bg-white sm:block" />
+
+        <div className="relative mx-auto grid max-w-7xl grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-3 px-4 pb-1 pt-3 sm:grid-cols-[auto_minmax(0,26rem)_minmax(0,1fr)] sm:gap-x-5 sm:px-8 sm:pb-2 sm:pt-5">
+          <nav
+            aria-label="바로가기"
+            className="absolute -top-10 left-8 hidden h-10 items-center gap-5 text-sm font-bold text-black/80 sm:flex"
+          >
+            {NAV_LINKS.map((link) => (
+              <Link key={link.href} href={link.href} className="hover:text-point-700 hover:underline">
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
           <Link
             href="/"
-            className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xl font-extrabold tracking-tight text-brand-800 sm:gap-2.5 sm:text-3xl"
+            className="flex shrink-0 items-center gap-2 whitespace-nowrap text-xl font-extrabold tracking-tight sm:gap-2.5 sm:text-[28px]"
           >
-            <Image
-              src="/logo-icon.png"
-              alt=""
-              width={48}
-              height={48}
-              quality={100}
-              loading="eager"
-              className="h-8 w-8 object-contain sm:h-12 sm:w-12"
-            />
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white sm:h-12 sm:w-12">
+              <Image
+                src="/logo-icon.png"
+                alt=""
+                width={40}
+                height={40}
+                quality={100}
+                loading="eager"
+                className="h-7 w-7 object-contain sm:h-9 sm:w-9"
+              />
+            </span>
             모두의농부
           </Link>
 
-          {/* 모바일에선 로고 옆, PC에선 맨 위 줄 오른쪽에 놓인다. */}
-          <div className="flex min-w-0 items-center justify-end gap-3 text-xs text-black/70 sm:absolute sm:right-8 sm:top-1 sm:h-10 sm:gap-4 sm:text-[13px]">
+          {/* 모바일에선 로고 옆, PC에선 맨 위 흰 줄 오른쪽에 놓인다. */}
+          <div className="flex min-w-0 items-center justify-end gap-3 text-xs sm:absolute sm:-top-10 sm:right-8 sm:h-10 sm:gap-5 sm:text-[13px] sm:text-black/75">
+            <Link href="/my/favorites" className="hidden hover:text-point-700 hover:underline sm:block">
+              찜한 글
+            </Link>
+            <Link href="/my/chats" className="hidden hover:text-point-700 hover:underline sm:block">
+              채팅
+            </Link>
             <Suspense fallback={<HeaderAuthFallback />}>
               <HeaderAuthSlot />
             </Suspense>
             <LanguageSwitcher />
           </div>
 
-          <form
-            action="/search"
-            className="col-span-2 flex h-11 min-w-0 items-center rounded-full border-2 border-brand-800 bg-white pl-5 focus-within:ring-4 focus-within:ring-brand-800/15 sm:col-span-1 sm:h-[54px] sm:w-full sm:pl-7 sm:max-w-xl sm:justify-self-center"
-          >
-            <input
-              type="text"
-              name="q"
-              aria-label="농산물, 일자리 검색"
-              placeholder="농산물, 일자리 검색"
-              className="h-full w-full min-w-0 bg-transparent text-base text-black/85 placeholder:text-black/55 focus:outline-none"
-            />
-            <button
-              type="submit"
-              aria-label="검색"
-              className="flex h-full w-14 shrink-0 items-center justify-center rounded-full text-brand-800 hover:text-point-700"
-            >
-              <SearchIcon className="h-6 w-6" />
-            </button>
-          </form>
+          <SearchBox className="col-span-2 sm:col-span-1" />
 
-          <nav className="hidden items-center gap-6 sm:flex">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="flex shrink-0 flex-col items-center gap-1 text-[15px] font-bold text-black/85 hover:text-point-700"
-              >
-                <Image src={link.iconSrc} alt="" width={48} height={48} loading="eager" className="h-12 w-12 rounded-full" />
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+          <RegionSelect className="hidden w-full max-w-[22rem] justify-self-end lg:block" />
         </div>
       </header>
 
-      <CategoryMenu buttonClassName={getHeaderBarClass()} />
+      <CategoryMenu barClassName={barClass} />
     </>
   );
 }

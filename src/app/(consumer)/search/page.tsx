@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
-import { PostCard } from "@/components/PostCard";
+import { PostCard, POST_GRID_CLASS } from "@/components/PostCard";
+import { RecentSearchTracker } from "@/components/RecentSearchTracker";
 
 export default async function SearchPage({
   searchParams,
@@ -20,6 +21,7 @@ export default async function SearchPage({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-8">
+      {query && <RecentSearchTracker query={query} />}
       <h1 className="text-2xl font-bold">검색</h1>
       <form method="get" className="mt-4 flex gap-2">
         <input
@@ -44,7 +46,7 @@ export default async function SearchPage({
           &quot;{query}&quot;에 대한 검색 결과가 없어요.
         </p>
       ) : (
-        <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-9 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-4">
+        <div className={`mt-6 ${POST_GRID_CLASS}`}>
           {posts.map((post) => (
             <PostCard key={post.id} post={post} />
           ))}

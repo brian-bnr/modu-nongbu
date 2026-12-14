@@ -106,7 +106,7 @@ export async function PostDetail({
             </p>
           )}
 
-          <div className="mt-6 rounded-2xl border border-black/10 p-4 text-sm dark:border-white/10">
+          <div className="mt-6 rounded-lg border border-black/10 p-4 text-sm dark:border-white/10">
             <p className="font-medium">작성자 정보</p>
             <p className="mt-2 text-black/70 dark:text-white/70">
               {post.author.name} · {post.region}
@@ -130,7 +130,7 @@ export async function PostDetail({
         </div>
 
         <div className="hidden lg:block">
-          <div className="rounded-2xl border border-black/10 p-5 dark:border-white/10">
+          <div className="rounded-lg border border-black/10 p-5 dark:border-white/10">
             <h2 className="text-lg font-semibold">채팅 보내기</h2>
             <p className="mt-1 text-sm text-black/50 dark:text-white/50">
               작성자와 실시간 채팅으로 바로 대화를 나눌 수 있어요.
@@ -148,7 +148,7 @@ export async function PostDetail({
                 <form action={startChatAction.bind(null, post.id)}>
                   <button
                     type="submit"
-                    className="w-full rounded-full bg-point-600 px-4 py-3 text-base font-bold text-white hover:bg-point-700"
+                    className="w-full rounded-md bg-point-600 px-4 py-3 text-base font-bold text-white hover:bg-point-700"
                   >
                     채팅 보내기
                   </button>
@@ -156,7 +156,7 @@ export async function PostDetail({
               ) : (
                 <Link
                   href={`/login?callbackUrl=${basePath}/${post.id}`}
-                  className="block rounded-full bg-point-600 px-4 py-3 text-center text-base font-bold text-white hover:bg-point-700"
+                  className="block rounded-md bg-point-600 px-4 py-3 text-center text-base font-bold text-white hover:bg-point-700"
                 >
                   로그인하고 채팅 보내기
                 </Link>
@@ -191,7 +191,7 @@ export async function PostDetail({
             <form action={startChatAction.bind(null, post.id)}>
               <button
                 type="submit"
-                className="shrink-0 rounded-full bg-point-600 px-5 py-2.5 text-[15px] font-bold text-white hover:bg-point-700"
+                className="shrink-0 rounded-md bg-point-600 px-5 py-2.5 text-[15px] font-bold text-white hover:bg-point-700"
               >
                 채팅 보내기
               </button>
@@ -199,7 +199,7 @@ export async function PostDetail({
           ) : (
             <Link
               href={`/login?callbackUrl=${basePath}/${post.id}`}
-              className="shrink-0 rounded-full bg-point-600 px-5 py-2.5 text-[15px] font-bold text-white hover:bg-point-700"
+              className="shrink-0 rounded-md bg-point-600 px-5 py-2.5 text-[15px] font-bold text-white hover:bg-point-700"
             >
               로그인하고 채팅
             </Link>

@@ -4,9 +4,9 @@ import { PostListingPage } from "@/components/PostListingPage";
 export default async function JobsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ type?: string; q?: string; category?: string; region?: string; sort?: string }>;
+  searchParams: Promise<{ type?: string; q?: string; category?: string; region?: string; sort?: string; open?: string }>;
 }) {
-  const { type, q, category, region, sort } = await searchParams;
+  const { type, q, category, region, sort, open } = await searchParams;
   const activeType: PostType = type === "LOOKING_FOR_WORK" ? "LOOKING_FOR_WORK" : "FIND_WORKER";
 
   return (
@@ -24,6 +24,7 @@ export default async function JobsPage({
       category={category}
       region={region}
       sort={sort}
+      openOnly={open === "1"}
     />
   );
 }

@@ -20,7 +20,7 @@ export function OperatorCard({ operator }: { operator: OperatorCardData }) {
   return (
     <Link
       href={`/drones/operators/${operator.id}`}
-      className="block w-full min-w-[9.5rem] shrink-0 rounded-2xl border border-black/10 bg-white p-5 sm:p-6 transition-colors hover:border-point-600"
+      className="block w-full min-w-[9.5rem] shrink-0 rounded-lg border border-black/10 bg-white p-5 sm:p-6 transition-colors hover:border-point-600"
     >
       <div className="flex items-center gap-3">
         {operator.photoUrl ? (

@@ -24,7 +24,7 @@ export function RecentlyViewedSection() {
           <Link
             key={item.id}
             href={item.href}
-            className="relative h-28 w-32 shrink-0 snap-start overflow-hidden rounded-2xl bg-[#f5f2ec] sm:h-32 sm:w-40"
+            className="relative h-28 w-32 shrink-0 snap-start overflow-hidden rounded-md bg-[#f5f2ec] sm:h-32 sm:w-40"
           >
             {item.imageUrl ? (
               <img

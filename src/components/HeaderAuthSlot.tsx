@@ -11,7 +11,7 @@ export async function HeaderAuthSlot() {
       <>
         <Link
           href="/my"
-          className="hidden shrink-0 hover:text-point-700 hover:underline sm:block"
+          className="hidden shrink-0 hover:underline sm:block"
         >
           마이페이지
         </Link>
@@ -22,7 +22,7 @@ export async function HeaderAuthSlot() {
           }}
           className="shrink-0"
         >
-          <button type="submit" className="whitespace-nowrap hover:text-point-700 hover:underline">
+          <button type="submit" className="whitespace-nowrap hover:underline">
             로그아웃
           </button>
         </form>
@@ -31,7 +31,7 @@ export async function HeaderAuthSlot() {
   }
 
   return (
-    <Link href="/login" className="flex shrink-0 items-center gap-1 hover:text-point-700">
+    <Link href="/login" className="flex shrink-0 items-center gap-1 hover:underline">
       <UserIcon className="h-4 w-4" />
       로그인
     </Link>

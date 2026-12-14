@@ -1,7 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { getApprovedOperatorsWithStats, toOperatorCardData } from "@/lib/droneOperatorStats";
 import { SAMPLE_OPERATORS } from "@/lib/sampleOperators";
-import { REGIONS } from "@/lib/regions";
 
 export async function getHomeData(sevenDaysAgoISO: string) {
   const sevenDaysAgo = new Date(sevenDaysAgoISO);
@@ -32,6 +31,5 @@ export async function getHomeData(sevenDaysAgoISO: string) {
     popularRealtime,
     popularWeekly,
     topOperators,
-    regions: [...REGIONS],
   };
 }

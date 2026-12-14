@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { PostCard } from "@/components/PostCard";
+import { PostCard, POST_GRID_CLASS } from "@/components/PostCard";
 
 export default async function MyFavoritesPage() {
   const session = await auth();
@@ -24,7 +24,7 @@ export default async function MyFavoritesPage() {
           아직 찜한 글이 없어요. 마음에 드는 매물의 하트를 눌러보세요.
         </p>
       ) : (
-        <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-9 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-4">
+        <div className={`mt-6 ${POST_GRID_CLASS}`}>
           {favorites.map((f) => (
             <PostCard key={f.id} post={f.post} isFavorited />
           ))}
