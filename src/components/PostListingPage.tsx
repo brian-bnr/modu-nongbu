@@ -3,7 +3,7 @@ import type { PostType, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { PostCard, POST_GRID_CLASS } from "@/components/PostCard";
-import { REGIONS } from "@/lib/regions";
+import { RegionFilter } from "@/components/RegionFilter";
 import { getFavoritedPostIds } from "@/lib/actions/favorite";
 
 const LATEST = { createdAt: "desc" } satisfies Prisma.PostOrderByWithRelationInput;
@@ -149,19 +149,7 @@ export async function PostListingPage({
         <input type="hidden" name="category" value={category ?? ""} />
         <input type="hidden" name="sort" value={sort ?? ""} />
         {openOnly && <input type="hidden" name="open" value="1" />}
-        <select
-          name="region"
-          aria-label="지역"
-          defaultValue={region ?? ""}
-          className="h-11 rounded-md border border-black/20 bg-white px-3 text-[15px]"
-        >
-          <option value="">전체 지역</option>
-          {REGIONS.map((r) => (
-            <option key={r} value={r}>
-              {r}
-            </option>
-          ))}
-        </select>
+        <RegionFilter key={region ?? ""} defaultValue={region} />
         <input
           type="text"
           name="q"
